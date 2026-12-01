@@ -1,0 +1,121 @@
+{
+  "name": "react-native-bright-zone",
+  "version": "0.1.0",
+  "description": "Raise the screen brightness while a QR code, barcode or pass is on screen, and put it back when it is not.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "brightness",
+    "qr",
+    "qrcode",
+    "barcode",
+    "ticket",
+    "boarding-pass",
+    "wallet"
+  ],
+  "license": "MIT",
+  "author": "Carlos Cortes (https://www.nthchild.one)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nthchild2/react-native-bright-zone.git"
+  },
+  "homepage": "https://github.com/nthchild2/react-native-bright-zone#readme",
+  "bugs": {
+    "url": "https://github.com/nthchild2/react-native-bright-zone/issues"
+  },
+  "sideEffects": false,
+  "source": "./src/index.ts",
+  "main": "./lib/commonjs/index.js",
+  "module": "./lib/module/index.js",
+  "types": "./lib/typescript/commonjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/typescript/module/index.d.ts",
+        "default": "./lib/module/index.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/index.d.ts",
+        "default": "./lib/commonjs/index.js"
+      }
+    },
+    "./qr": {
+      "import": {
+        "types": "./lib/typescript/module/qr.d.ts",
+        "default": "./lib/module/qr.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/qr.d.ts",
+        "default": "./lib/commonjs/qr.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "!src/__tests__"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "bob build",
+    "prepack": "bob build"
+  },
+  "peerDependencies": {
+    "expo-brightness": "*",
+    "expo-keep-awake": "*",
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "react-native-qrcode-svg": ">=6",
+    "react-native-svg": ">=14"
+  },
+  "peerDependenciesMeta": {
+    "react-native-qrcode-svg": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^19.0.0",
+    "expo-brightness": "^58.0.3",
+    "expo-keep-awake": "^58.0.4",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-native": "^0.88.1",
+    "react-native-builder-bob": "^0.44.1",
+    "react-native-qrcode-svg": "^6.3.56",
+    "react-native-svg": "^15.16.2",
+    "typescript": "^5.6.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "commonjs",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  }
+}
