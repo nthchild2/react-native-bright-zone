@@ -32,9 +32,16 @@ describe("BrightQRCode", () => {
     expect(propsOf(view).quietZone).toBe(24);
   });
 
-  it("passes size, colours and error correction through", () => {
-    const view = render(<lib.BrightQRCode value="x" size={120} color="#112233" backgroundColor="#FAFAFA" errorCorrection="H" quietZone={4} />);
-    expect(propsOf(view)).toMatchObject({ size: 120, color: "#112233", backgroundColor: "#FAFAFA", ecl: "H", quietZone: 4 });
+  it("takes every option of the QR library, under the library's own names", () => {
+    const view = render(<lib.BrightQRCode value="x" size={120} color="#112233" backgroundColor="#FAFAFA" ecl="H" quietZone={4} logoSize={32} />);
+    expect(propsOf(view)).toMatchObject({ size: 120, color: "#112233", backgroundColor: "#FAFAFA", ecl: "H", quietZone: 4, logoSize: 32 });
+  });
+
+  it("keeps its own options away from the QR library", () => {
+    const view = render(<lib.BrightQRCode value="x" level={0.9} keepAwake={false} active />);
+    expect(propsOf(view)).not.toHaveProperty("level");
+    expect(propsOf(view)).not.toHaveProperty("keepAwake");
+    expect(propsOf(view)).not.toHaveProperty("active");
   });
 
   it("raises the brightness while shown and restores it when removed", async () => {

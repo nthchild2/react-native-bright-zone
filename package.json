@@ -39,6 +39,16 @@
         "default": "./lib/commonjs/index.js"
       }
     },
+    "./core": {
+      "import": {
+        "types": "./lib/typescript/module/core.d.ts",
+        "default": "./lib/module/core.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/core.d.ts",
+        "default": "./lib/commonjs/core.js"
+      }
+    },
     "./qr": {
       "import": {
         "types": "./lib/typescript/module/qr.d.ts",
@@ -47,6 +57,16 @@
       "require": {
         "types": "./lib/typescript/commonjs/qr.d.ts",
         "default": "./lib/commonjs/qr.js"
+      }
+    },
+    "./navigation": {
+      "import": {
+        "types": "./lib/typescript/module/navigation.d.ts",
+        "default": "./lib/module/navigation.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/navigation.d.ts",
+        "default": "./lib/commonjs/navigation.js"
       }
     },
     "./package.json": "./package.json"
@@ -63,6 +83,7 @@
     "prepack": "bob build"
   },
   "peerDependencies": {
+    "@react-navigation/native": ">=6",
     "expo-brightness": "*",
     "expo-keep-awake": "*",
     "react": ">=18",
@@ -71,6 +92,15 @@
     "react-native-svg": ">=14"
   },
   "peerDependenciesMeta": {
+    "@react-navigation/native": {
+      "optional": true
+    },
+    "expo-brightness": {
+      "optional": true
+    },
+    "expo-keep-awake": {
+      "optional": true
+    },
     "react-native-qrcode-svg": {
       "optional": true
     },
@@ -79,6 +109,7 @@
     }
   },
   "devDependencies": {
+    "@react-navigation/native": "^7.5.2",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^19.0.0",
     "expo-brightness": "^58.0.3",

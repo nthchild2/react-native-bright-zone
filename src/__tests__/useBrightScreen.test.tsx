@@ -107,8 +107,16 @@ describe("useBrightScreen", () => {
     expect(screen.calls).toEqual([]);
   });
 
-  it("keeps the screen awake while active, and lets it sleep afterwards", async () => {
-    const { unmount } = renderHook(() => lib.useBrightScreen());
+  it("leaves the sleep timer alone: staying awake is a separate hook", async () => {
+    renderHook(() => lib.useBrightScreen());
+    await settle();
+    expect(awake.size).toBe(0);
+  });
+});
+
+describe("useStayAwake", () => {
+  it("keeps the screen awake while mounted, and lets it sleep afterwards", async () => {
+    const { unmount } = renderHook(() => lib.useStayAwake());
     await settle();
     expect(awake.size).toBe(1);
 
@@ -117,10 +125,16 @@ describe("useBrightScreen", () => {
     expect(awake.size).toBe(0);
   });
 
-  it("leaves the sleep timer alone when keepAwake is off", async () => {
-    renderHook(() => lib.useBrightScreen({ keepAwake: false }));
+  it("does nothing while it is not active", async () => {
+    renderHook(() => lib.useStayAwake(false));
     await settle();
     expect(awake.size).toBe(0);
+  });
+
+  it("does not touch the brightness", async () => {
+    renderHook(() => lib.useStayAwake());
+    await settle();
+    expect(screen.calls).toEqual([]);
   });
 });
 
@@ -148,5 +162,16 @@ describe("BrightZone", () => {
     );
     await settle();
     expect(screen.calls).toEqual([]);
+  });
+
+  it("keeps the screen awake too, unless told not to", async () => {
+    const view = render(<lib.BrightZone />);
+    await settle();
+    expect(awake.size).toBe(1);
+    view.unmount();
+
+    render(<lib.BrightZone keepAwake={false} />);
+    await settle();
+    expect(awake.size).toBe(0);
   });
 });

@@ -185,4 +185,44 @@ describe("createBrightnessController", () => {
     await controller.idle();
     expect(screen.brightness).toBe(0.4);
   });
+
+  it("does nothing when told an app state it already knows", async () => {
+    const screen = fakeScreen(0.4);
+    const errors: unknown[] = [];
+    const controller = createBrightnessController(screen.driver, { onError: (error) => errors.push(error) });
+
+    screen.failWrites = true;
+    controller.acquire(1);
+    controller.resume(); // already in the foreground
+    await controller.idle();
+
+    expect(errors).toHaveLength(1);
+  });
+
+  it("never makes the screen dimmer than the user had it", async () => {
+    const screen = fakeScreen(0.9);
+    const controller = createBrightnessController(screen.driver);
+
+    const release = controller.acquire(0.8);
+    await controller.idle();
+    expect(screen.brightness).toBe(0.9);
+
+    release();
+    await controller.idle();
+    expect(screen.brightness).toBe(0.9);
+  });
+
+  it("still goes above the user's setting when a brighter holder joins", async () => {
+    const screen = fakeScreen(0.9);
+    const controller = createBrightnessController(screen.driver);
+
+    controller.acquire(0.8);
+    const brighter = controller.acquire(1);
+    await controller.idle();
+    expect(screen.brightness).toBe(1);
+
+    brighter();
+    await controller.idle();
+    expect(screen.brightness).toBe(0.9);
+  });
 });

@@ -15,6 +15,7 @@ export default defineConfig({
       "expo-brightness": fake("expo-brightness"),
       "expo-keep-awake": fake("expo-keep-awake"),
       "react-native-qrcode-svg": fake("react-native-qrcode-svg"),
+      "@react-navigation/native": fake("react-navigation-native"),
     },
   },
 });

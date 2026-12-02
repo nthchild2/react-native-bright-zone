@@ -42,15 +42,18 @@ export function createBrightnessController(
   }
 
   async function apply() {
-    const target = wanted();
-    if (target === applied) return;
-
-    if (target === null) {
+    const asked = wanted();
+    if (asked === null) {
+      if (applied === null) return;
       applied = null;
       await driver.restore(original);
       return;
     }
+
     if (applied === null) original = await driver.read();
+    // Only ever brighter: someone who already has the screen at full should not see it drop.
+    const target = Math.max(asked, original);
+    if (target === applied) return;
     await driver.write(target);
     applied = target;
   }
@@ -69,10 +72,12 @@ export function createBrightnessController(
       };
     },
     suspend() {
+      if (suspended) return;
       suspended = true;
       sync();
     },
     resume() {
+      if (!suspended) return;
       suspended = false;
       sync();
     },
